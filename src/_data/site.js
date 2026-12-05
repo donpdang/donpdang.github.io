@@ -10,6 +10,6 @@ export default {
     text: "This is where I write for friends and anyone who wants to follow along. New posts appear below as I write them.",
   },
   // GoatCounter site code (the part before .goatcounter.com). Empty: no count script at all.
-  goatcounter: "",
+  goatcounter: "donpdang",
   year: 2026,
 };
