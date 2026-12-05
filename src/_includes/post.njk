@@ -1,0 +1,9 @@
+---
+layout: base.njk
+nav: writing
+---
+<span class="date"><time datetime="{{ page.date | isoDate }}">{{ page.date | niceDate }}</time> · {{ content | readingTime }}</span>
+<h1>{{ title }}</h1>
+<article>
+{{ content | safe }}
+</article>

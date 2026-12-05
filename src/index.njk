@@ -1,0 +1,15 @@
+---
+layout: base.njk
+nav: writing
+---
+<h1>{{ site.intro.heading }}</h1>
+<p class="lede">{{ site.intro.text }}</p>
+<h2>Writing</h2>
+{%- set posts = collections.posts or [] %}
+{%- if posts.length %}
+{%- for post in posts | reverse %}
+<div class="post"><span class="date">{{ post.date | niceDate }}</span><br><a href="{{ post.url }}">{{ post.data.title }}</a>{% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}</div>
+{%- endfor %}
+{%- else %}
+<div class="empty"><b>No posts yet.</b><br>The first one is on its way. Follow by RSS below to see it when it lands.</div>
+{%- endif %}

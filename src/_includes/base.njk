@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ summary or site.description }}">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
+{%- if site.goatcounter %}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{%- endif %}
+</head>
+<body>
+{% if site.draft %}<div class="draft">Draft · sample text</div>{% endif %}
+<div class="wrap">
+<header>
+  <a class="name" href="/">{{ site.name }}</a>
+  <nav><a {% if nav == "writing" %}class="on" {% endif %}href="/">Writing</a><a {% if nav == "about" %}class="on" {% endif %}href="/about/">About</a><a href="/feed.xml">RSS</a></nav>
+</header>
+<main>
+{{ content | safe }}
+</main>
+{% if follow != false %}
+<div class="follow"><b>Follow along</b>New posts by RSS: paste this link into any feed reader.<br>
+<code id="rss">{{ site.url }}feed.xml</code><br>
+<a class="btn" href="/feed.xml" data-copy="{{ site.url }}feed.xml">Copy the RSS link</a></div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (a) {
+  a.addEventListener("click", function (e) {
+    if (!navigator.clipboard) return;
+    e.preventDefault();
+    navigator.clipboard.writeText(a.dataset.copy).then(function () { a.textContent = "Copied"; });
+  });
+});
+</script>
+{% endif %}
+<footer>No cookies, no ads, no tracking. Visit counts are anonymous. © {{ site.year }} {{ site.name }}</footer>
+</div>
+</body>
+</html>
